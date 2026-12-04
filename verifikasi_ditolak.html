@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Verification Rejected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --white: #FFFFFF;
+      --text-sub: #6B2A2A;
+      --red-alert: #E53935;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 48px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 56px;
+    }
+
+    .maroon-frame {
+      background-color: var(--maroon);
+      border-radius: 34px;
+      padding: 44px;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cream-card {
+      background-color: var(--cream-card);
+      border-radius: 26px;
+      padding: 44px 56px 46px;
+      width: 100%;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--maroon);
+      background-color: #EFE1D6;
+      color: var(--maroon);
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .step-line {
+      width: 120px;
+      height: 1.5px;
+      background-color: var(--maroon);
+      margin-bottom: 22px;
+    }
+
+    /* ================= STATUS HEADER ================= */
+    .status-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .status-desc {
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    /* Ilustrasi Mobil Silang Merah */
+    .car-rejected-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0 28px;
+    }
+
+    /* ================= BOX ALASAN ADMIN ================= */
+    .reason-maroon-box {
+      background-color: var(--maroon);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 22px 34px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 16px;
+    }
+
+    .alert-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--red-alert);
+      border: 3.5px solid var(--white);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .reason-divider {
+      width: 1.5px;
+      height: 54px;
+      background-color: rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    .reason-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .reason-text p {
+      font-size: 13px;
+      opacity: 0.92;
+      line-height: 1.45;
+    }
+
+    /* ================= BOX TIPS / BOLA LAMPU ================= */
+    .tip-outline-box {
+      background-color: var(--cream-card);
+      border: 1.4px solid var(--maroon);
+      border-radius: 14px;
+      padding: 18px 34px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 18px;
+    }
+
+    .bulb-icon {
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 48px;
+    }
+
+    .tip-outline-box p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      max-width: 460px;
+    }
+
+    /* ================= TOMBOL AKSI ================= */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-pill {
+      width: 100%;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-maroon {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: 1.5px solid var(--maroon);
+    }
+
+    .btn-primary-maroon:hover {
+      background-color: var(--maroon-hover);
+      border-color: var(--maroon-hover);
+    }
+
+    .btn-outline-maroon {
+      background-color: var(--white);
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+    }
+
+    .btn-outline-maroon:hover {
+      background-color: #FFF7EE;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--maroon);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13.5px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 24px; }
+      .maroon-frame { padding: 20px; border-radius: 24px; }
+      .cream-card { padding: 30px 22px; border-radius: 18px; }
+      .step-line { width: 52px; }
+      .reason-maroon-box, .tip-outline-box {
+        padding: 20px;
+        gap: 18px;
+      }
+      .status-title { font-size: 22px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .reason-maroon-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .reason-divider {
+        width: 100%;
+        height: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">Fam’s Rent</a>
+
+    <nav class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Katalog</a>
+      <a href="#">Testimoni</a>
+    </nav>
+
+    <button class="user-pill">
+      <span class="user-avatar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </span>
+      <span id="navUserName">Guest</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <div class="maroon-frame">
+      <div class="cream-card">
+
+        <!-- STEPPER 1 - 2 - 3 -->
+        <div class="stepper">
+          <div class="step-item">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pemesanan</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item active">
+            <div class="step-circle">2</div>
+            <span class="step-label">Verifikasi</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+            <span class="step-label">Selesai</span>
+          </div>
+        </div>
+
+        <h1 class="status-title">Pesanan Anda Tidak Dapat Disetujui</h1>
+        <p class="status-desc">
+          Mohon maaf, pemesanan Anda tidak dapat dikonfirmasi oleh admin Fam’s Rent.
+        </p>
+
+        <!-- IKON MOBIL DENGAN SILANG MERAH -->
+        <div class="car-rejected-illustration">
+          <svg width="146" height="106" viewBox="0 0 146 106" fill="none">
+            <!-- Badan Mobil -->
+            <path d="M26 52L36 28C38.5 22.5 43.5 19 49.5 19H84.5C90.5 19 95.5 22.5 98 28L108 52" stroke="#4A0505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 46L26 52H108L116 46" stroke="#4A0505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 52H112C116.418 52 120 55.5817 120 60V76C120 79.3137 117.314 82 114 82H20C16.6863 82 14 79.3137 14 76V60C14 55.5817 17.5817 52 22 52Z" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Roda Kiri & Kanan -->
+            <path d="M22 82V90C22 93.3137 24.6863 96 28 96H34C37.3137 96 40 93.3137 40 90V82" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M94 82V90C94 93.3137 96.6863 96 100 96H106C109.314 96 112 93.3137 112 90V82" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Lampu Depan -->
+            <line x1="28" y1="66" x2="40" y2="66" stroke="#4A0505" stroke-width="5" stroke-linecap="round"/>
+            <line x1="94" y1="66" x2="106" y2="66" stroke="#4A0505" stroke-width="5" stroke-linecap="round"/>
+            <!-- Lingkaran Silang Merah -->
+            <circle cx="112" cy="70" r="22" fill="#E53935" stroke="#4A0505" stroke-width="5"/>
+            <path d="M104 62L120 78M120 62L104 78" stroke="#4A0505" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- KOTAK ALASAN DARI ADMIN -->
+        <div class="reason-maroon-box">
+          <div class="alert-circle">!</div>
+          <div class="reason-divider"></div>
+          <div class="reason-text">
+            <h3>Alasan dari Admin:</h3>
+            <p id="adminReasonText">Mobil yang Anda pilih sudah tidak tersedia pada tanggal tersebut</p>
+          </div>
+        </div>
+
+        <!-- KOTAK SARAN -->
+        <div class="tip-outline-box">
+          <div class="bulb-icon">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+              <line x1="12" y1="1" x2="12" y2="2"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="19.78" y1="4.22" x2="18.36" y2="5.64"></line>
+              <line x1="1" y1="10" x2="3" y2="10"></line>
+              <line x1="21" y1="10" x2="23" y2="10"></line>
+            </svg>
+          </div>
+          <p>
+            Jangan khawatir! Anda masih bisa memilih mobil lainnya untuk perjalanan Anda.
+          </p>
+        </div>
+
+        <!-- TOMBOL AKSI -->
+        <div class="btn-stack">
+          <a href="booking-before-choosing.html" class="btn-pill btn-primary-maroon">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+              <circle cx="6.5" cy="16.5" r="2.5"></circle>
+              <circle cx="16.5" cy="16.5" r="2.5"></circle>
+            </svg>
+            <span>Pilih Mobil Lain</span>
+          </a>
+
+          <a href="index.html" class="btn-pill btn-outline-maroon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Kembali ke Beranda</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Fam's Rent. <strong>Your Journey, Our Priority.</strong>
+  </footer>
+
+  <script>
+    // Menampilkan alasan penolakan dinamis dari parameter URL atau penyimpanan lokal jika tersedia
+    const params = new URLSearchParams(window.location.search);
+    const customReason = params.get("alasan");
+    if (customReason) {
+      document.getElementById("adminReasonText").textContent = customReason;
+    }
+  </script>
+</body>
+</html>

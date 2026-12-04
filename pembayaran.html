@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Pembayaran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --white: #FFFFFF;
+      --text-sub: #6B2A2A;
+      --mandiri-blue: #003D79;
+      --mandiri-gold: #FFB700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 48px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 56px;
+    }
+
+    .maroon-frame {
+      background-color: var(--maroon);
+      border-radius: 34px;
+      padding: 44px;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cream-card {
+      background-color: var(--cream-card);
+      border-radius: 26px;
+      padding: 44px 56px 46px;
+      width: 100%;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--maroon);
+      background-color: #EFE1D6;
+      color: var(--maroon);
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .step-line {
+      width: 120px;
+      height: 1.5px;
+      background-color: var(--maroon);
+      margin-bottom: 22px;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    /* ================= INFORMASI PEMBAYARAN GRID ================= */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    /* Kartu Rekening Bank Mandiri */
+    .bank-card {
+      background-color: var(--cream-card);
+      border: 1.4px solid var(--maroon);
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.4px 1.25fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bank-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bank-divider {
+      width: 1.4px;
+      height: 102px;
+      background-color: var(--maroon);
+    }
+
+    .account-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .account-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .account-number {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.3px;
+      cursor: pointer;
+    }
+
+    .account-number:hover {
+      text-decoration: underline;
+    }
+
+    .account-holder {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* Kartu Total Pembayaran Marun */
+    .total-maroon-card {
+      background-color: var(--maroon);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .total-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .total-amount {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .total-car {
+      font-size: 12.5px;
+      opacity: 0.92;
+    }
+
+    /* ================= UPLOAD BUKTI PEMBAYARAN ================= */
+    .dropzone-box {
+      width: 100%;
+      min-height: 118px;
+      background-color: var(--cream-card);
+      border: 1.5px dashed var(--maroon);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-bottom: 18px;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .dropzone-box:hover,
+    .dropzone-box.dragover {
+      background-color: #F6E9DC;
+    }
+
+    .dropzone-content {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cloud-icon {
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dropzone-text h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .dropzone-text p {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .preview-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .preview-wrapper img {
+      max-height: 130px;
+      border-radius: 10px;
+      border: 1.4px solid var(--maroon);
+    }
+
+    .preview-filename {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    /* Tombol Kirim Bukti Pembayaran */
+    .btn-submit-payment {
+      width: 100%;
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit-payment:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--maroon);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13.5px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .navbar { padding: 24px; }
+      .maroon-frame { padding: 20px; border-radius: 24px; }
+      .cream-card { padding: 30px 22px; border-radius: 18px; }
+      .step-line { width: 52px; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .bank-card { grid-template-columns: 1fr; text-align: center; }
+      .bank-divider { width: 100%; height: 1.4px; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">Fam’s Rent</a>
+
+    <nav class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Katalog</a>
+      <a href="#">Testimoni</a>
+    </nav>
+
+    <button class="user-pill">
+      <span class="user-avatar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </span>
+      <span id="navUserName">Guest</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <div class="maroon-frame">
+      <div class="cream-card">
+
+        <!-- STEPPER 1 - 2 - 3 -->
+        <div class="stepper">
+          <div class="step-item">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pemesanan</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">2</div>
+            <span class="step-label">Verifikasi</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item active">
+            <div class="step-circle">3</div>
+            <span class="step-label">Selesai</span>
+          </div>
+        </div>
+
+        <!-- INFORMASI PEMBAYARAN -->
+        <h1 class="section-title">Informasi Pembayaran</h1>
+        <p class="section-desc">
+          Silahkan lakukan pembayaran sesuai dengan informasi berikut untuk menyelesaikan pemesanan Anda.
+        </p>
+
+        <div class="payment-grid">
+          <!-- Kartu Bank Mandiri -->
+          <div class="bank-card">
+            <div class="bank-logo">
+              <svg width="136" height="44" viewBox="0 0 180 58" fill="none">
+                <!-- Pita Gelombang Emas Mandiri -->
+                <path d="M36 22C46 11 58 11 68 20C77 11 89 11 100 20C109 12 120 12 129 20L123 26C116 20 108 20 100 27C91 19 81 19 72 27C63 19 53 19 43 27L36 22Z" fill="#FFB700"/>
+                <!-- Teks mandiri biru -->
+                <text x="14" y="47" fill="#003D79" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.8">mandiri</text>
+              </svg>
+            </div>
+
+            <div class="bank-divider"></div>
+
+            <div class="account-details">
+              <span class="account-label">Nomor Rekening</span>
+              <span class="account-number" id="accountNumber" title="Klik untuk menyalin nomor rekening">1090023786213</span>
+              <span class="account-holder">a.n. Fam’s Rent</span>
+            </div>
+          </div>
+
+          <!-- Kartu Total Pembayaran -->
+          <div class="total-maroon-card">
+            <span class="total-label">Total Pembayaran</span>
+            <span class="total-amount" id="totalAmount">Rp 800.000</span>
+            <span class="total-car" id="carInfo">Toyota Avanza • 2 hari</span>
+          </div>
+        </div>
+
+        <!-- UPLOAD BUKTI PEMBAYARAN -->
+        <h2 class="section-title">Upload Bukti Pembayaran</h2>
+        <p class="section-desc">
+          Setelah melakukan transfer, unggah bukti pembayaran Anda berupa screenshot atau foto struk.
+        </p>
+
+        <form id="paymentForm">
+          <input type="file" id="receiptInput" class="hidden-file-input" accept="image/jpeg,image/png" />
+
+          <div class="dropzone-box" id="dropzoneBox">
+            <div class="dropzone-content" id="dropzonePlaceholder">
+              <span class="cloud-icon">
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+              </span>
+              <div class="dropzone-text">
+                <h3>Klik untuk mengunggah file</h3>
+                <p>Format: JPG,PNG | Maks. 2 MB</p>
+              </div>
+            </div>
+
+            <div class="preview-wrapper" id="previewWrapper">
+              <img id="receiptPreview" alt="Pratinjau Bukti Pembayaran" />
+              <span class="preview-filename" id="receiptFilename"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-payment">
+            <span>Kirim Bukti Pembayaran</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Fam's Rent. <strong>Your Journey, Our Priority.</strong>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Bukti pembayaran berhasil dikirim!</div>
+
+  <script>
+    const dropzoneBox = document.getElementById("dropzoneBox");
+    const receiptInput = document.getElementById("receiptInput");
+    const dropzonePlaceholder = document.getElementById("dropzonePlaceholder");
+    const previewWrapper = document.getElementById("previewWrapper");
+    const receiptPreview = document.getElementById("receiptPreview");
+    const receiptFilename = document.getElementById("receiptFilename");
+    const toastMsg = document.getElementById("toastMsg");
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2600);
+    }
+
+    // Salin nomor rekening saat diklik
+    document.getElementById("accountNumber").addEventListener("click", () => {
+      const norek = document.getElementById("accountNumber").textContent.trim();
+      navigator.clipboard?.writeText(norek);
+      showToast("Nomor rekening " + norek + " disalin!");
+    });
+
+    // Validasi & tampilkan pratinjau file bukti transfer
+    function handleReceiptFile(file) {
+      if (!file) return;
+
+      const validTypes = ["image/jpeg", "image/png"];
+      if (!validTypes.includes(file.type)) {
+        alert("Format file harus JPG atau PNG.");
+        receiptInput.value = "";
+        return;
+      }
+
+      const maxSize = 2 * 1024 * 1024; // 2 MB
+      if (file.size > maxSize) {
+        alert("Ukuran file maksimal 2 MB.");
+        receiptInput.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        receiptPreview.src = e.target.result;
+        receiptFilename.textContent = `${file.name} (Klik untuk mengganti file)`;
+        dropzonePlaceholder.style.display = "none";
+        previewWrapper.style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    dropzoneBox.addEventListener("click", () => receiptInput.click());
+
+    receiptInput.addEventListener("change", () => {
+      handleReceiptFile(receiptInput.files[0]);
+    });
+
+    // Dukungan Drag & Drop pada kotak unggah
+    dropzoneBox.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzoneBox.classList.add("dragover");
+    });
+
+    dropzoneBox.addEventListener("dragleave", () => {
+      dropzoneBox.classList.remove("dragover");
+    });
+
+    dropzoneBox.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzoneBox.classList.remove("dragover");
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        receiptInput.files = dt.files;
+        handleReceiptFile(file);
+      }
+    });
+
+    // Submit bukti pembayaran
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!receiptInput.files.length) {
+        alert("Silakan unggah bukti pembayaran (JPG/PNG) terlebih dahulu.");
+        return;
+      }
+
+      showToast("Bukti pembayaran berhasil dikirim!");
+      setTimeout(() => {
+        window.location.href = "rental-details.html";
+      }, 1200);
+    });
+  </script>
+</body>
+</html>

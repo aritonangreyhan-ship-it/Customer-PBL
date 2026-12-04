@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Verification Approved</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --white: #FFFFFF;
+      --text-sub: #6B2A2A;
+      --green-check: #26C249;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 48px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 56px;
+    }
+
+    .maroon-frame {
+      background-color: var(--maroon);
+      border-radius: 34px;
+      padding: 44px;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cream-card {
+      background-color: var(--cream-card);
+      border-radius: 26px;
+      padding: 44px 56px 46px;
+      width: 100%;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--maroon);
+      background-color: #EFE1D6;
+      color: var(--maroon);
+      transition: all 0.25s ease;
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .step-line {
+      width: 120px;
+      height: 1.5px;
+      background-color: var(--maroon);
+      margin-bottom: 22px;
+    }
+
+    /* ================= STATUS HEADER ================= */
+    .status-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .status-desc {
+      font-size: 15.5px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    /* Ilustrasi Mobil Centang Hijau */
+    .car-approved-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 14px 0 28px;
+    }
+
+    /* ================= UPLOAD DOKUMEN ================= */
+    .upload-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .upload-section .upload-sub {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+    }
+
+    .upload-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .upload-card {
+      background-color: var(--cream-card);
+      border: 1.4px solid var(--maroon);
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .upload-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .doc-icon {
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-text h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 3px;
+    }
+
+    .doc-text p {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .doc-text p.file-selected {
+      color: #1F7A33;
+      font-weight: 600;
+    }
+
+    .btn-upload-small {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .btn-upload-small:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    .btn-upload-small.uploaded {
+      background-color: #217A36;
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    /* Tombol Kirim Dokumen */
+    .btn-submit-docs {
+      width: 100%;
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-submit-docs:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--maroon);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13.5px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 24px; }
+      .maroon-frame { padding: 20px; border-radius: 24px; }
+      .cream-card { padding: 30px 22px; border-radius: 18px; }
+      .step-line { width: 52px; }
+      .upload-card { flex-direction: column; align-items: flex-start; }
+      .btn-upload-small { width: 100%; justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">Fam’s Rent</a>
+
+    <nav class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Katalog</a>
+      <a href="#">Testimoni</a>
+    </nav>
+
+    <button class="user-pill">
+      <span class="user-avatar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </span>
+      <span id="navUserName">Guest</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <div class="maroon-frame">
+      <div class="cream-card">
+
+        <!-- STEPPER 1 - 2 - 3 -->
+        <div class="stepper">
+          <div class="step-item">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pemesanan</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item active" id="step2">
+            <div class="step-circle">2</div>
+            <span class="step-label">Verifikasi</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" id="step3">
+            <div class="step-circle">3</div>
+            <span class="step-label">Selesai</span>
+          </div>
+        </div>
+
+        <h1 class="status-title">Pesanan Anda Disetujui!</h1>
+        <p class="status-desc">Terima kasih telah melakukan pemesanan di Fam’s Rent.</p>
+
+        <!-- IKON MOBIL DENGAN CENTANG HIJAU -->
+        <div class="car-approved-illustration">
+          <svg width="146" height="106" viewBox="0 0 146 106" fill="none">
+            <!-- Badan Mobil -->
+            <path d="M26 52L36 28C38.5 22.5 43.5 19 49.5 19H84.5C90.5 19 95.5 22.5 98 28L108 52" stroke="#4A0505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 46L26 52H108L116 46" stroke="#4A0505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 52H112C116.418 52 120 55.5817 120 60V76C120 79.3137 117.314 82 114 82H20C16.6863 82 14 79.3137 14 76V60C14 55.5817 17.5817 52 22 52Z" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Roda Kiri & Kanan -->
+            <path d="M22 82V90C22 93.3137 24.6863 96 28 96H34C37.3137 96 40 93.3137 40 90V82" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M94 82V90C94 93.3137 96.6863 96 100 96H106C109.314 96 112 93.3137 112 90V82" fill="#FCF4EC" stroke="#4A0505" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Lampu Depan -->
+            <line x1="28" y1="66" x2="40" y2="66" stroke="#4A0505" stroke-width="5" stroke-linecap="round"/>
+            <line x1="94" y1="66" x2="106" y2="66" stroke="#4A0505" stroke-width="5" stroke-linecap="round"/>
+            <!-- Lingkaran Centang Hijau -->
+            <circle cx="112" cy="70" r="22" fill="#26C249" stroke="#4A0505" stroke-width="5"/>
+            <path d="M103 70.5L109 76.5L122 63.5" stroke="#4A0505" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- SECTION UPLOAD DOKUMEN -->
+        <section class="upload-section">
+          <h2>Upload Dokumen</h2>
+          <p class="upload-sub">
+            Silahkan unggah foto KTP dan SIM A Anda sebelum melanjutkan pembayaran.
+          </p>
+
+          <form id="documentForm">
+            <div class="upload-list">
+              <!-- Kartu Upload KTP -->
+              <div class="upload-card">
+                <div class="upload-info">
+                  <span class="doc-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                      <circle cx="8" cy="11" r="2"></circle>
+                      <path d="M5 16c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5"></path>
+                      <line x1="14" y1="10" x2="19" y2="10"></line>
+                      <line x1="14" y1="14" x2="19" y2="14"></line>
+                    </svg>
+                  </span>
+                  <div class="doc-text">
+                    <h3>KTP</h3>
+                    <p id="ktpStatusText">Unggah foto KTP yang masih berlaku.</p>
+                  </div>
+                </div>
+
+                <input type="file" id="ktpInput" class="hidden-file-input" accept="image/*" />
+                <button type="button" class="btn-upload-small" id="btnUploadKtp">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span id="btnKtpLabel">Upload</span>
+                </button>
+              </div>
+
+              <!-- Kartu Upload SIM A -->
+              <div class="upload-card">
+                <div class="upload-info">
+                  <span class="doc-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h5.2a2 2 0 0 1 1.9 1.5L17 11"></path>
+                      <rect x="3" y="11" width="16" height="6" rx="1.5"></rect>
+                      <circle cx="6.5" cy="17" r="1.5"></circle>
+                      <circle cx="15.5" cy="17" r="1.5"></circle>
+                      <rect x="12" y="13" width="9" height="7" rx="1" fill="#FCF4EC"></rect>
+                      <line x1="14" y1="16" x2="19" y2="16"></line>
+                    </svg>
+                  </span>
+                  <div class="doc-text">
+                    <h3>SIM A</h3>
+                    <p id="simStatusText">Unggah foto SIM A yang masih berlaku.</p>
+                  </div>
+                </div>
+
+                <input type="file" id="simInput" class="hidden-file-input" accept="image/*" />
+                <button type="button" class="btn-upload-small" id="btnUploadSim">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span id="btnSimLabel">Upload</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-docs">
+              <span>Kirim Dokumen</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Fam's Rent. <strong>Your Journey, Our Priority.</strong>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Dokumen KTP dan SIM A berhasil dikirim!</div>
+
+  <script>
+    const ktpInput = document.getElementById("ktpInput");
+    const simInput = document.getElementById("simInput");
+    const btnUploadKtp = document.getElementById("btnUploadKtp");
+    const btnUploadSim = document.getElementById("btnUploadSim");
+    const ktpStatusText = document.getElementById("ktpStatusText");
+    const simStatusText = document.getElementById("simStatusText");
+    const btnKtpLabel = document.getElementById("btnKtpLabel");
+    const btnSimLabel = document.getElementById("btnSimLabel");
+
+    // Trigger pilih file KTP
+    btnUploadKtp.addEventListener("click", () => ktpInput.click());
+
+    ktpInput.addEventListener("change", () => {
+      if (ktpInput.files && ktpInput.files[0]) {
+        ktpStatusText.textContent = "Terpilih: " + ktpInput.files[0].name;
+        ktpStatusText.classList.add("file-selected");
+        btnUploadKtp.classList.add("uploaded");
+        btnKtpLabel.textContent = "Ganti";
+      }
+    });
+
+    // Trigger pilih file SIM A
+    btnUploadSim.addEventListener("click", () => simInput.click());
+
+    simInput.addEventListener("change", () => {
+      if (simInput.files && simInput.files[0]) {
+        simStatusText.textContent = "Terpilih: " + simInput.files[0].name;
+        simStatusText.classList.add("file-selected");
+        btnUploadSim.classList.add("uploaded");
+        btnSimLabel.textContent = "Ganti";
+      }
+    });
+
+    // Submit Dokumen
+    document.getElementById("documentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!ktpInput.files.length) {
+        alert("Silakan unggah foto KTP terlebih dahulu.");
+        return;
+      }
+
+      if (!simInput.files.length) {
+        alert("Silakan unggah foto SIM A terlebih dahulu.");
+        return;
+      }
+
+      document.getElementById("step3").classList.add("active");
+      const toastMsg = document.getElementById("toastMsg");
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2800);
+    });
+  </script>
+</body>
+</html>

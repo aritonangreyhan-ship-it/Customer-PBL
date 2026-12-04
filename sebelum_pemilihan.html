@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Pemesanan Mobil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --white: #FFFFFF;
+      --text-sub: #6B2A2A;
+      --text-muted: #9E6E6E;
+      --info-box-bg: #A47E7E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 48px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 56px;
+    }
+
+    /* Bingkai Luar Marun */
+    .maroon-frame {
+      background-color: var(--maroon);
+      border-radius: 34px;
+      padding: 44px;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Kartu Dalam Krem */
+    .cream-card {
+      background-color: var(--cream-card);
+      border-radius: 26px;
+      padding: 44px 56px 46px;
+      width: 100%;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--maroon);
+      background-color: #EFE1D6;
+      color: var(--maroon);
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .step-line {
+      width: 120px;
+      height: 1.5px;
+      background-color: var(--maroon);
+      margin-bottom: 22px;
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-block {
+      margin-bottom: 28px;
+    }
+
+    .section-block h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .section-block .section-sub {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    /* ================= PILIH MOBIL ================= */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .select-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .select-box .left-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .select-box .right-chevron {
+      position: absolute;
+      right: 16px;
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .select-box select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--white);
+      border: 1.4px solid var(--maroon);
+      border-radius: 10px;
+      padding: 12px 40px 12px 44px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-box select.has-value {
+      color: var(--maroon);
+      font-weight: 600;
+    }
+
+    /* Kotak Info Kapasitas & Harga Sewa */
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-stat-card {
+      background-color: var(--info-box-bg);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 18px 22px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.25s ease;
+    }
+
+    .info-stat-card.active-stat {
+      background-color: #7D4E4E;
+    }
+
+    .info-stat-title {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
+
+    .info-stat-value {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .price-unit {
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.9;
+      margin-right: 28px;
+    }
+
+    /* ================= PILIH TANGGAL SEWA ================= */
+    .date-picker-card {
+      background-color: var(--white);
+      border: 1.4px solid var(--maroon);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: box-shadow 0.2s;
+    }
+
+    .date-picker-card:hover {
+      box-shadow: 0 4px 12px rgba(74, 5, 5, 0.08);
+    }
+
+    .date-icon {
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .date-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .date-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .date-display {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .date-display.chosen {
+      color: var(--maroon);
+      font-weight: 600;
+    }
+
+    .hidden-date-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ================= FORMULIR BOOKING ================= */
+    .input-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .input-field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-field .field-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .input-field input {
+      width: 100%;
+      background-color: var(--white);
+      border: 1.4px solid var(--maroon);
+      border-radius: 10px;
+      padding: 13px 18px 13px 44px;
+      font-size: 13.5px;
+      color: var(--maroon);
+      outline: none;
+    }
+
+    .input-field input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .btn-submit-booking {
+      width: 100%;
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 16px;
+    }
+
+    .btn-submit-booking:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--maroon);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13.5px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 24px; }
+      .maroon-frame { padding: 20px; border-radius: 24px; }
+      .cream-card { padding: 30px 22px; border-radius: 18px; }
+      .step-line { width: 52px; }
+      .two-col-grid, .info-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">Fam’s Rent</a>
+
+    <nav class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Katalog</a>
+      <a href="#">Testimoni</a>
+    </nav>
+
+    <button class="user-pill">
+      <span class="user-avatar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </span>
+      <span>Guest</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <div class="maroon-frame">
+      <div class="cream-card">
+
+        <!-- STEPPER 1 - 2 - 3 -->
+        <div class="stepper">
+          <div class="step-item active">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pemesanan</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">2</div>
+            <span class="step-label">Verifikasi</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item">
+            <div class="step-circle">3</div>
+            <span class="step-label">Selesai</span>
+          </div>
+        </div>
+
+        <form id="bookingForm">
+          <!-- SECTION 1: PILIH MOBIL -->
+          <div class="section-block">
+            <h2>Pilih Mobil</h2>
+            <p class="section-sub">
+              Silahkan pilih tanggal sewa dan pengembalian sesuai rencana perjalanan Anda.
+            </p>
+
+            <div class="two-col-grid">
+              <!-- Select Merek Mobil -->
+              <div class="select-box">
+                <span class="left-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+                    <circle cx="6.5" cy="16.5" r="2.5"></circle>
+                    <circle cx="16.5" cy="16.5" r="2.5"></circle>
+                  </svg>
+                </span>
+                <select id="carSelect">
+                  <option value="">Pilih merek mobil</option>
+                  <option value="Toyota Avanza">Toyota Avanza</option>
+                  <option value="Honda Brio">Honda Brio</option>
+                  <option value="Suzuki Ertiga">Suzuki Ertiga</option>
+                  <option value="Toyota Calya">Toyota Calya</option>
+                  <option value="Daihatsu Xenia">Daihatsu Xenia</option>
+                </select>
+                <span class="right-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Select Transmisi -->
+              <div class="select-box">
+                <span class="left-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </span>
+                <select id="transmissionSelect">
+                  <option value="">Pilih transmisi</option>
+                  <option value="Manual">Manual</option>
+                  <option value="Automatic">Automatic</option>
+                </select>
+                <span class="right-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Info Kapasitas & Harga Sewa -->
+            <div class="info-cards-grid">
+              <div class="info-stat-card" id="capacityCard">
+                <span class="info-stat-title">Kapasitas</span>
+                <div class="info-stat-value">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 18v-6a2 2 0 0 1 2-2h4l3 5v3"></path>
+                    <circle cx="9" cy="6" r="2"></circle>
+                    <path d="M5 18h14"></path>
+                  </svg>
+                  <span id="capacityText">-</span>
+                </div>
+              </div>
+
+              <div class="info-stat-card" id="priceCard">
+                <span class="info-stat-title">Harga Sewa</span>
+                <div class="info-stat-value price-row">
+                  <span id="priceText">-</span>
+                  <span class="price-unit">/hari</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: PILIH TANGGAL SEWA -->
+          <div class="section-block">
+            <h2>Pilih Tanggal Sewa</h2>
+            <p class="section-sub">
+              Silahkan pilih tanggal sewa dan pengembalian sesuai rencana perjalanan Anda.
+            </p>
+
+           <div class="date-grid">
+      <!-- Input Tanggal Sewa -->
+      <div class="date-picker-card">
+        <span class="date-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <polyline points="14 14 17 17 14 20"></polyline>
+          </svg>
+        </span>
+        <div class="date-text-group">
+          <label for="startDateInput" class="date-label">Tanggal Sewa</label>
+          <input type="date" id="startDateInput" class="native-date-input" required />
+        </div>
+      </div>
+
+              <div class="date-picker-card">
+        <span class="date-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <polyline points="10 14 7 17 10 20"></polyline>
+          </svg>
+        </span>
+        <div class="date-text-group">
+          <label for="endDateInput" class="date-label">Tanggal Kembali</label>
+          <input type="date" id="endDateInput" class="native-date-input" required />
+        </div>
+      </div>
+    </div>
+
+          <!-- SECTION 3: FORMULIR BOOKING -->
+          <div class="section-block" style="margin-bottom: 0;">
+            <h2>Formulir Booking</h2>
+            <p class="section-sub">
+              Lengkapi data diri Anda untuk melakukan Pemesanan.
+            </p>
+
+            <div class="input-stack">
+              <div class="input-field">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                  </svg>
+                </span>
+                <input type="text" id="fullName" placeholder="Nama Lengkap" />
+              </div>
+
+              <div class="input-field">
+                <span class="field-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </span>
+                <input type="tel" id="whatsapp" placeholder="No WhatsApp" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit-booking">
+              <span>Ajukan Booking</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <div class="security-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+              </svg>
+              <span>Data Anda aman dan hanya digunakan untuk keperluan pemesanan.</span>
+            </div>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Fam's Rent. <strong>Your Journey, Our Priority.</strong>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Pengajuan booking berhasil dikirim!</div>
+
+  <script>
+    // Katalog spesifikasi mobil untuk pembaruan otomatis saat dipilih
+    const carCatalog = {
+      "Toyota Avanza": { seats: "7 Kursi", price: "Rp 400.000" },
+      "Honda Brio": { seats: "5 Kursi", price: "Rp 350.000" },
+      "Suzuki Ertiga": { seats: "7 Kursi", price: "Rp 400.000" },
+      "Toyota Calya": { seats: "7 Kursi", price: "Rp 350.000" },
+      "Daihatsu Xenia": { seats: "7 Kursi", price: "Rp 400.000" }
+    };
+
+    const carSelect = document.getElementById("carSelect");
+    const transmissionSelect = document.getElementById("transmissionSelect");
+    const capacityCard = document.getElementById("capacityCard");
+    const priceCard = document.getElementById("priceCard");
+    const capacityText = document.getElementById("capacityText");
+    const priceText = document.getElementById("priceText");
+
+    // Update Kapasitas & Harga Sewa saat memilih mobil
+    carSelect.addEventListener("change", () => {
+      const selected = carSelect.value;
+      if (selected && carCatalog[selected]) {
+        carSelect.classList.add("has-value");
+        capacityCard.classList.add("active-stat");
+        priceCard.classList.add("active-stat");
+        capacityText.textContent = carCatalog[selected].seats;
+        priceText.textContent = carCatalog[selected].price;
+      } else {
+        carSelect.classList.remove("has-value");
+        capacityCard.classList.remove("active-stat");
+        priceCard.classList.remove("active-stat");
+        capacityText.textContent = "-";
+        priceText.textContent = "-";
+      }
+    });
+
+    transmissionSelect.addEventListener("change", () => {
+      transmissionSelect.classList.toggle("has-value", Boolean(transmissionSelect.value));
+    });
+
+    // Format tampilan tanggal Indonesia
+    function formatIndoDate(dateStr) {
+      if (!dateStr) return "Pilih tanggal";
+      const date = new Date(dateStr + "T00:00:00");
+      return date.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    const startDateInput = document.getElementById("startDateInput");
+    const endDateInput = document.getElementById("endDateInput");
+    const startDateDisplay = document.getElementById("startDateDisplay");
+    const endDateDisplay = document.getElementById("endDateDisplay");
+
+    startDateInput.addEventListener("change", () => {
+      startDateDisplay.textContent = formatIndoDate(startDateInput.value);
+      startDateDisplay.classList.toggle("chosen", Boolean(startDateInput.value));
+      if (startDateInput.value) {
+        endDateInput.min = startDateInput.value;
+      }
+    });
+
+    endDateInput.addEventListener("change", () => {
+      endDateDisplay.textContent = formatIndoDate(endDateInput.value);
+      endDateDisplay.classList.toggle("chosen", Boolean(endDateInput.value));
+    });
+
+    // Validasi & Submit Booking
+    const bookingForm = document.getElementById("bookingForm");
+    const toastMsg = document.getElementById("toastMsg");
+
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      if (!carSelect.value) {
+        alert("Silakan pilih merek mobil terlebih dahulu.");
+        return;
+      }
+      if (!transmissionSelect.value) {
+        alert("Silakan pilih transmisi mobil.");
+        return;
+      }
+      if (!startDateInput.value || !endDateInput.value) {
+        alert("Silakan lengkapi tanggal sewa dan tanggal kembali.");
+        return;
+      }
+      if (!document.getElementById("fullName").value.trim() || !document.getElementById("whatsapp").value.trim()) {
+        alert("Silakan lengkapi Nama Lengkap dan No WhatsApp Anda.");
+        return;
+      }
+
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2800);
+    });
+  </script>
+</body>
+</html>

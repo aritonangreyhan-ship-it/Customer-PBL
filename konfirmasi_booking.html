@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Konfirmasi Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --white: #FFFFFF;
+      --text-sub: #6B2A2A;
+      --text-muted: #8C5E5E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 48px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 18px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 56px;
+    }
+
+    .maroon-frame {
+      background-color: var(--maroon);
+      border-radius: 34px;
+      padding: 44px;
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cream-card {
+      background-color: var(--cream-card);
+      border-radius: 26px;
+      padding: 44px 56px 46px;
+      width: 100%;
+    }
+
+    /* ================= STEPPER ================= */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1.5px solid var(--maroon);
+      background-color: #EFE1D6;
+      color: var(--maroon);
+      transition: all 0.25s ease;
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--maroon);
+      color: var(--white);
+    }
+
+    .step-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    .step-line {
+      width: 120px;
+      height: 1.5px;
+      background-color: var(--maroon);
+      margin-bottom: 22px;
+    }
+
+    /* ================= HEADING ================= */
+    .confirm-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .confirm-sub {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+    }
+
+    /* ================= SUMMARY MAROON CARD ================= */
+    .summary-maroon-box {
+      background-color: var(--maroon);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 26px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1.2fr;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 18px;
+    }
+
+    .payment-summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .payment-label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .payment-amount {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .payment-car {
+      font-size: 12.5px;
+      opacity: 0.9;
+    }
+
+    .vertical-divider {
+      width: 1px;
+      height: 112px;
+      background-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .customer-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .customer-detail h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 400;
+      opacity: 0.95;
+    }
+
+    .detail-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ================= DATE SUMMARY CARD ================= */
+    .date-summary-box {
+      background-color: var(--cream-card);
+      border: 1.4px solid var(--maroon);
+      border-radius: 14px;
+      padding: 18px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .date-col {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .date-col-icon {
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .date-col-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-col-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+
+    .date-col-value {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .date-divider {
+      width: 1.4px;
+      height: 44px;
+      background-color: var(--maroon);
+    }
+
+    /* ================= CHECKBOX TERMS ================= */
+    .terms-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .terms-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid var(--maroon);
+      border-radius: 4px;
+      background-color: var(--white);
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+    }
+
+    .terms-row input[type="checkbox"]:checked {
+      background-color: var(--maroon);
+    }
+
+    .terms-row input[type="checkbox"]:checked::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      background-color: var(--white);
+    }
+
+    .terms-row span {
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    /* ================= ACTION BUTTONS ================= */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-pill {
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--maroon);
+      border: 1.4px solid var(--maroon);
+    }
+
+    .btn-outline:hover {
+      background-color: #FFF7EE;
+    }
+
+    .btn-primary {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: 1.4px solid var(--maroon);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: var(--maroon);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 13.5px;
+    }
+
+    .footer strong {
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .navbar { padding: 24px; }
+      .maroon-frame { padding: 20px; border-radius: 24px; }
+      .cream-card { padding: 30px 22px; border-radius: 18px; }
+      .step-line { width: 52px; }
+      .summary-maroon-box {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+      }
+      .vertical-divider {
+        width: 100%;
+        height: 1px;
+      }
+      .customer-detail {
+        align-items: center;
+      }
+      .date-summary-box {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .date-divider {
+        width: 100%;
+        height: 1px;
+      }
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <a href="#" class="brand">Fam’s Rent</a>
+
+    <nav class="nav-links">
+      <a href="#">Beranda</a>
+      <a href="#">Katalog</a>
+      <a href="#">Testimoni</a>
+    </nav>
+
+    <button class="user-pill">
+      <span class="user-avatar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+        </svg>
+      </span>
+      <span id="navUserName">Guest</span>
+    </button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-wrapper">
+    <div class="maroon-frame">
+      <div class="cream-card">
+
+        <!-- STEPPER 1 - 2 - 3 -->
+        <div class="stepper">
+          <div class="step-item active" id="step1">
+            <div class="step-circle">1</div>
+            <span class="step-label">Pemesanan</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" id="step2">
+            <div class="step-circle">2</div>
+            <span class="step-label">Verifikasi</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" id="step3">
+            <div class="step-circle">3</div>
+            <span class="step-label">Selesai</span>
+          </div>
+        </div>
+
+        <h1 class="confirm-title">Konfirmasi Booking</h1>
+        <p class="confirm-sub">
+          Pastikan data Anda sudah benar sebelum mengajukan pemesanan.
+        </p>
+
+        <!-- BLOK RINGKASAN PEMBAYARAN & DETAIL PEMESAN -->
+        <div class="summary-maroon-box">
+          <div class="payment-summary">
+            <span class="payment-label">Total Pembayaran</span>
+            <span class="payment-amount" id="totalAmount">Rp 800.000</span>
+            <span class="payment-car" id="carDuration">Toyota Avanza • 2 hari</span>
+          </div>
+
+          <div class="vertical-divider"></div>
+
+          <div class="customer-detail">
+            <h3>Detail Pemesan</h3>
+            <div class="detail-item">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+              <span id="custName">Nama Lengkap</span>
+            </div>
+            <div class="detail-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span id="custPhone">0812 3456 7890</span>
+            </div>
+            <div class="detail-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span id="custEmail">email@domain.com</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOK TANGGAL SEWA -->
+        <div class="date-summary-box">
+          <div class="date-col">
+            <span class="date-col-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <polyline points="14 14 17 17 14 20"></polyline>
+              </svg>
+            </span>
+            <div class="date-col-text">
+              <span class="date-col-title">Tanggal Sewa</span>
+              <span class="date-col-value" id="startDateText">25 Nov 2026</span>
+            </div>
+          </div>
+
+          <div class="date-divider"></div>
+
+          <div class="date-col">
+            <span class="date-col-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <polyline points="10 14 7 17 10 20"></polyline>
+              </svg>
+            </span>
+            <div class="date-col-text">
+              <span class="date-col-title">Tanggal Sewa</span>
+              <span class="date-col-value" id="endDateText">27 Nov 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SYARAT & KETENTUAN -->
+        <label class="terms-row" for="agreeTerms">
+          <input type="checkbox" id="agreeTerms" />
+          <span>Saya menyetujui syarat dan ketentuan sewa.</span>
+        </label>
+
+        <!-- TOMBOL AKSI -->
+        <div class="action-grid">
+          <button type="button" class="btn-pill btn-outline" id="btnEditData">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Ubah Data</span>
+          </button>
+
+          <button type="button" class="btn-pill btn-primary" id="btnConfirmBooking">
+            <span>Konfirmasi Booking</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    © 2026 Fam's Rent. <strong>Your Journey, Our Priority.</strong>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Pemesanan berhasil dikonfirmasi!</div>
+
+  <script>
+    // Data konfirmasi booking (dapat disesuaikan dari halaman sebelumnya)
+    const confirmationData = {
+      total: "Rp 800.000",
+      carInfo: "Toyota Avanza • 2 hari",
+      name: "nama lengkap",
+      phone: "0812 3456 7890",
+      email: "email@domain.com",
+      startDate: "25 Nov 2026",
+      endDate: "27 Nov 2026"
+    };
+
+    document.getElementById("totalAmount").textContent = confirmationData.total;
+    document.getElementById("carDuration").textContent = confirmationData.carInfo;
+    document.getElementById("custName").textContent = confirmationData.name;
+    document.getElementById("custPhone").textContent = confirmationData.phone;
+    document.getElementById("custEmail").textContent = confirmationData.email;
+    document.getElementById("startDateText").textContent = confirmationData.startDate;
+    document.getElementById("endDateText").textContent = confirmationData.endDate;
+
+    const agreeTerms = document.getElementById("agreeTerms");
+    const btnConfirmBooking = document.getElementById("btnConfirmBooking");
+    const btnEditData = document.getElementById("btnEditData");
+    const toastMsg = document.getElementById("toastMsg");
+
+    // Tombol Ubah Data
+    btnEditData.addEventListener("click", () => {
+      window.location.href = "booking-before-choosing.html";
+    });
+
+    // Tombol Konfirmasi Booking
+    btnConfirmBooking.addEventListener("click", () => {
+      if (!agreeTerms.checked) {
+        alert("Silakan centang persetujuan syarat dan ketentuan sewa terlebih dahulu.");
+        agreeTerms.focus();
+        return;
+      }
+
+      // Pindahkan status stepper ke langkah 2 (Verifikasi)
+      document.getElementById("step2").classList.add("active");
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2800);
+    });
+  </script>
+</body>
+</html>
