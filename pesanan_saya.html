@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Pesanan Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --cream-active: #FCF6EE;
+      --white: #FFFFFF;
+      --text-muted: #9A6D6D;
+
+      /* Warna Badge Status */
+      --badge-sewa-bg: #DCE2F8;
+      --badge-sewa-text: #2744B8;
+
+      --badge-verif-bg: #EFE5B8;
+      --badge-verif-text: #B89614;
+
+      --badge-approved-bg: #CEECC9;
+      --badge-approved-text: #2E8B24;
+
+      --badge-rejected-bg: #F3CACA;
+      --badge-rejected-text: #B52B2B;
+
+      --badge-payment-bg: #EBEFC0;
+      --badge-payment-text: #9BA318;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+    }
+
+    .page-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 48px 60px;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 44px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= CONTENT LAYOUT ================= */
+    .content-wrapper {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      min-height: 490px;
+      background-color: var(--maroon);
+      border-radius: 16px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .side-item:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .side-item.active {
+      background-color: var(--cream-active);
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .side-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Main Section */
+    .orders-section {
+      flex: 1;
+    }
+
+    .orders-section h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .orders-section .subtitle {
+      font-size: 15.5px;
+      color: #6B2A2A;
+      margin-bottom: 26px;
+    }
+
+    /* Order Card List */
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 650px;
+    }
+
+    .order-card {
+      background-color: var(--cream-card);
+      border: 1.4px solid var(--maroon);
+      border-radius: 26px;
+      padding: 26px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 150px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .order-card:hover {
+      box-shadow: 0 8px 20px rgba(74, 5, 5, 0.08);
+    }
+
+    .order-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .car-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .car-specs {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .car-specs.no-plate {
+      margin-bottom: 24px;
+    }
+
+    .car-plate {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--maroon);
+      margin-bottom: 12px;
+    }
+
+    .rent-date {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .rent-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+
+    /* Right Side Actions */
+    .order-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 26px;
+      border-radius: 999px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .status-sewa {
+      background-color: var(--badge-sewa-bg);
+      color: var(--badge-sewa-text);
+      min-width: 118px;
+    }
+
+    .status-verifikasi {
+      background-color: var(--badge-verif-bg);
+      color: var(--badge-verif-text);
+    }
+
+    .status-disetujui {
+      background-color: var(--badge-approved-bg);
+      color: var(--badge-approved-text);
+      min-width: 118px;
+    }
+
+    .status-ditolak {
+      background-color: var(--badge-rejected-bg);
+      color: var(--badge-rejected-text);
+      min-width: 118px;
+    }
+
+    .status-pembayaran {
+      background-color: var(--badge-payment-bg);
+      color: var(--badge-payment-text);
+    }
+
+    .btn-detail {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 23px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-detail:hover {
+      background-color: var(--maroon-hover);
+      transform: translateX(2px);
+    }
+
+    /* ================= MODAL DETAIL ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--white);
+      border-radius: 30px;
+      width: 100%;
+      max-width: 500px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: fadeScale 0.2s ease-out;
+    }
+
+    @keyframes fadeScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .modal-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .modal-header p {
+      font-size: 14.5px;
+      color: #733939;
+    }
+
+    .btn-close-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      font-size: 13.5px;
+      color: var(--maroon);
+    }
+
+    .detail-label {
+      font-weight: 500;
+    }
+
+    .detail-value {
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-tutup {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .page-container { padding: 24px; }
+      .content-wrapper { flex-direction: column; gap: 28px; }
+      .sidebar { width: 100%; min-height: auto; flex-direction: row; overflow-x: auto; }
+    }
+
+    @media (max-width: 540px) {
+      .order-card { flex-direction: column; align-items: flex-start; padding: 22px; }
+      .order-actions { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+      <a href="#" class="brand">Fam’s Rent</a>
+
+      <nav class="nav-links">
+        <a href="#">Beranda</a>
+        <a href="#">Katalog</a>
+        <a href="#">Testimoni</a>
+      </nav>
+
+      <button class="user-pill">
+        <span class="user-avatar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </span>
+        <span>Dinda</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </header>
+
+    <!-- MAIN BODY -->
+    <div class="content-wrapper">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="profil-saya.html" class="side-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+            <circle cx="6.5" cy="16.5" r="2.5"></circle>
+            <circle cx="16.5" cy="16.5" r="2.5"></circle>
+          </svg>
+          Profil Saya
+        </a>
+
+        <a href="#" class="side-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Pesanan Saya
+        </a>
+
+        <a href="#" class="side-item" id="btnLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </a>
+      </aside>
+
+      <!-- ORDERS CONTENT -->
+      <section class="orders-section">
+        <h1>Pesanan Saya</h1>
+        <p class="subtitle">Lihat status dan detail pemesanan mobil Anda di sini.</p>
+
+        <div class="orders-list" id="ordersContainer">
+          <!-- Gabungan 5 kartu pesanan dirender via JavaScript -->
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PEMESANAN -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>Detail Pemesanan</h2>
+          <p>Rincian informasi penyewaan mobil Anda.</p>
+        </div>
+        <button class="btn-close-circle" id="btnCloseX" title="Tutup">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-list">
+        <div class="detail-row">
+          <span class="detail-label">Nama Penyewa</span>
+          <span class="detail-value" id="detNama">Dinda Purna Hamdany</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Mobil</span>
+          <span class="detail-value" id="detMobil">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Spesifikasi</span>
+          <span class="detail-value" id="detSpek">-</span>
+        </div>
+        <div class="detail-row" id="rowNopol">
+          <span class="detail-label">Nomor Polisi</span>
+          <span class="detail-value" id="detNopol">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Tanggal Sewa</span>
+          <span class="detail-value" id="detTanggal">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Total Harga Sewa</span>
+          <span class="detail-value" id="detHarga">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Status</span>
+          <span class="detail-value" id="detStatus">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Keterangan</span>
+          <span class="detail-value" id="detNote">-</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-tutup" id="btnCloseFooter">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Gabungan seluruh kartu pesanan dari gambar
+    const orders = [
+      {
+        penyewa: "Dinda Purna Hamdany",
+        mobil: "Toyota Avanza",
+        spesifikasi: "Silver • Manual • 7 Kursi",
+        nopol: "BP 4778 PD",
+        tanggal: "25 Nov 2026 - 27 Nov 2026",
+        harga: "Rp 400.000",
+        status: "Sewa",
+        badgeClass: "status-sewa",
+        showDetailBtn: true,
+        note: "Mobil sedang dalam masa penyewaan aktif."
+      },
+      {
+        penyewa: "Dinda Purna Hamdany",
+        mobil: "Toyota Avanza",
+        spesifikasi: "Silver • Manual • 7 Kursi",
+        nopol: "",
+        tanggal: "25 Nov 2026 - 27 Nov 2026",
+        harga: "Rp 400.000",
+        status: "Menunggu Verifikasi",
+        badgeClass: "status-verifikasi",
+        showDetailBtn: false,
+        note: "Dokumen pengajuan sedang diverifikasi admin."
+      },
+      {
+        penyewa: "Dinda Purna Hamdany",
+        mobil: "Toyota Avanza",
+        spesifikasi: "Silver • Manual • 7 Kursi",
+        nopol: "",
+        tanggal: "25 Nov 2026 - 27 Nov 2026",
+        harga: "Rp 400.000",
+        status: "Disetujui",
+        badgeClass: "status-disetujui",
+        showDetailBtn: true,
+        note: "Pengajuan sewa telah disetujui."
+      },
+      {
+        penyewa: "Dinda Purna Hamdany",
+        mobil: "Toyota Avanza",
+        spesifikasi: "Silver • Manual • 7 Kursi",
+        nopol: "",
+        tanggal: "25 Nov 2026 - 27 Nov 2026",
+        harga: "Rp 400.000",
+        status: "Ditolak",
+        badgeClass: "status-ditolak",
+        showDetailBtn: true,
+        note: "Pengajuan ditolak karena dokumen tidak memenuhi syarat."
+      },
+      {
+        penyewa: "Dinda Purna Hamdany",
+        mobil: "Toyota Avanza",
+        spesifikasi: "Silver • Manual • 7 Kursi",
+        nopol: "",
+        tanggal: "25 Nov 2026 - 27 Nov 2026",
+        harga: "Rp 400.000",
+        status: "Menunggu Pembayaran",
+        badgeClass: "status-pembayaran",
+        showDetailBtn: true,
+        note: "Silakan lakukan pembayaran untuk mengonfirmasi unit."
+      }
+    ];
+
+    const ordersContainer = document.getElementById("ordersContainer");
+    const detailModal = document.getElementById("detailModal");
+
+    function renderOrders() {
+      ordersContainer.innerHTML = "";
+
+      orders.forEach((order, index) => {
+        const plateHTML = order.nopol
+          ? `<div class="car-plate">${order.nopol}</div>`
+          : "";
+
+        const detailBtnHTML = order.showDetailBtn
+          ? `<button class="btn-detail" onclick="openDetail(${index})">
+              <span>Lihat Detail</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>`
+          : "";
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+        card.innerHTML = `
+          <div class="order-info">
+            <div class="car-title">${order.mobil}</div>
+            <div class="car-specs ${order.nopol ? "" : "no-plate"}">${order.spesifikasi}</div>
+            ${plateHTML}
+            <div class="rent-date">${order.tanggal}</div>
+            <div class="rent-price">${order.harga}</div>
+          </div>
+          <div class="order-actions">
+            <span class="status-badge ${order.badgeClass}">${order.status}</span>
+            ${detailBtnHTML}
+          </div>
+        `;
+        ordersContainer.appendChild(card);
+      });
+    }
+
+    window.openDetail = function(index) {
+      const item = orders[index];
+      document.getElementById("detNama").textContent = item.penyewa;
+      document.getElementById("detMobil").textContent = item.mobil;
+      document.getElementById("detSpek").textContent = item.spesifikasi;
+
+      const rowNopol = document.getElementById("rowNopol");
+      if (item.nopol) {
+        rowNopol.style.display = "grid";
+        document.getElementById("detNopol").textContent = item.nopol;
+      } else {
+        rowNopol.style.display = "none";
+      }
+
+      document.getElementById("detTanggal").textContent = item.tanggal;
+      document.getElementById("detHarga").textContent = item.harga;
+      document.getElementById("detStatus").textContent = item.status;
+      document.getElementById("detNote").textContent = item.note;
+
+      detailModal.classList.add("active");
+    };
+
+    document.getElementById("btnCloseX").addEventListener("click", () => {
+      detailModal.classList.remove("active");
+    });
+
+    document.getElementById("btnCloseFooter").addEventListener("click", () => {
+      detailModal.classList.remove("active");
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (confirm("Apakah Anda yakin ingin keluar dari akun?")) {
+        alert("Berhasil logout.");
+      }
+    });
+
+    renderOrders();
+  </script>
+</body>
+</html>

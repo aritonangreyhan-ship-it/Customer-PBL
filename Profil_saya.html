@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fam's Rent - Profil Saya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4A0505;
+      --maroon-hover: #660808;
+      --cream-card: #FCF4EC;
+      --cream-active: #FCF6EE;
+      --white: #FFFFFF;
+      --text-muted: #9E6E6E;
+      --coral-red: #FF4D4D;
+      --coral-bg: #FFEBEB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--maroon);
+      min-height: 100vh;
+    }
+
+    .page-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 48px 60px;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 44px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--maroon);
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.7;
+    }
+
+    .user-pill {
+      position: relative;
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      background-color: var(--white);
+      color: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= CONTENT LAYOUT ================= */
+    .content-wrapper {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      min-height: 490px;
+      background-color: var(--maroon);
+      border-radius: 16px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--white);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .side-item:hover:not(.active) {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .side-item.active {
+      background-color: var(--cream-active);
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .side-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Main Profile Area */
+    .profile-section {
+      flex: 1;
+    }
+
+    .profile-section h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .profile-section .subtitle {
+      font-size: 15.5px;
+      color: #6B2A2A;
+      margin-bottom: 26px;
+    }
+
+    /* Profile Card Box */
+    .profile-card {
+      background-color: var(--cream-card);
+      border: 1.2px solid #9D6B6B;
+      border-radius: 26px;
+      padding: 36px 44px;
+      max-width: 650px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    .form-row label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--maroon);
+      min-width: 150px;
+    }
+
+    .form-row input {
+      flex: 1;
+      max-width: 310px;
+      padding: 12px 20px;
+      border: 1.2px solid #8A5A5A;
+      border-radius: 999px;
+      background-color: var(--white);
+      font-size: 13.5px;
+      color: #7D5555;
+      outline: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .form-row input:not([readonly]) {
+      border: 1.8px solid var(--maroon);
+      color: var(--maroon);
+      font-weight: 500;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 6px;
+      margin-bottom: 24px;
+      gap: 10px;
+    }
+
+    .action-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Buttons */
+    .btn-edit-data {
+      background-color: var(--maroon);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 28px;
+      min-width: 195px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-edit-data:hover {
+      background-color: var(--maroon-hover);
+    }
+
+    .btn-cancel-inline {
+      background-color: transparent;
+      color: var(--maroon);
+      border: 1.5px solid var(--maroon);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-edit-password {
+      background-color: var(--coral-bg);
+      color: var(--coral-red);
+      border: 1.4px solid var(--coral-red);
+      border-radius: 999px;
+      padding: 11px 26px;
+      min-width: 195px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-edit-password:hover {
+      background-color: var(--coral-red);
+      color: var(--white);
+    }
+
+    /* ================= MODAL UBAH PASSWORD ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream-card);
+      border: 2px solid var(--maroon);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      padding: 28px;
+    }
+
+    .modal-card h2 {
+      font-size: 20px;
+      margin-bottom: 18px;
+      color: var(--maroon);
+    }
+
+    .modal-group {
+      margin-bottom: 14px;
+    }
+
+    .modal-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .modal-group input {
+      width: 100%;
+      padding: 11px 16px;
+      border: 1.5px solid var(--maroon);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-modal-cancel {
+      padding: 9px 18px;
+      border: 1.5px solid var(--maroon);
+      background: transparent;
+      color: var(--maroon);
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-modal-save {
+      padding: 9px 22px;
+      border: none;
+      background: var(--maroon);
+      color: var(--white);
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(74, 5, 5, 0.25);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .page-container { padding: 24px; }
+      .content-wrapper { flex-direction: column; gap: 28px; }
+      .sidebar { width: 100%; min-height: auto; flex-direction: row; overflow-x: auto; }
+      .profile-card { padding: 26px 22px; }
+      .form-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .form-row input { max-width: 100%; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-container">
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+      <a href="#" class="brand">Fam's Rent</a>
+
+      <nav class="nav-links">
+        <a href="#">Beranda</a>
+        <a href="#">Katalog</a>
+        <a href="#">Testimoni</a>
+      </nav>
+
+      <button class="user-pill" id="topUserBadge">
+        <span class="user-avatar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+          </svg>
+        </span>
+        <span id="navUserName">Guest</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </header>
+
+    <!-- MAIN BODY -->
+    <div class="content-wrapper">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="#" class="side-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"></path>
+            <circle cx="6.5" cy="16.5" r="2.5"></circle>
+            <circle cx="16.5" cy="16.5" r="2.5"></circle>
+          </svg>
+          Profil Saya
+        </a>
+
+        <a href="#" class="side-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          Pesanan Saya
+        </a>
+
+        <a href="#" class="side-item" id="btnLogout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Logout
+        </a>
+      </aside>
+
+      <!-- PROFILE CONTENT -->
+      <section class="profile-section">
+        <h1>Profil Saya</h1>
+        <p class="subtitle">Kelola informasi akun Anda disini.</p>
+
+        <div class="profile-card">
+          <form id="profileForm">
+            <div class="form-row">
+              <label for="fullName">Nama Lengkap</label>
+              <input type="text" id="fullName" value="Nama Lengkap" readonly />
+            </div>
+
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" value="email@example.com" readonly />
+            </div>
+
+            <div class="form-row">
+              <label for="whatsapp">Nomor WhatsApp</label>
+              <input type="text" id="whatsapp" value="0812 1212 1212" readonly />
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn-cancel-inline" id="btnCancelEdit">Batal</button>
+              <button type="button" class="btn-edit-data" id="btnEditData">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                </svg>
+                <span id="btnEditText">Ubah Data</span>
+              </button>
+            </div>
+
+            <div class="form-row">
+              <label for="passwordDisplay">Password</label>
+              <input type="password" id="passwordDisplay" value="********" readonly />
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn-edit-password" id="btnOpenPassModal">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Ubah Password
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD -->
+  <div class="modal-overlay" id="passwordModal">
+    <div class="modal-card">
+      <h2>Ubah Password</h2>
+      <form id="passwordForm">
+        <div class="modal-group">
+          <label for="oldPass">Password Lama</label>
+          <input type="password" id="oldPass" placeholder="Masukkan password lama" required />
+        </div>
+        <div class="modal-group">
+          <label for="newPass">Password Baru</label>
+          <input type="password" id="newPass" placeholder="Minimal 8 karakter" minlength="8" required />
+        </div>
+        <div class="modal-group">
+          <label for="confirmPass">Konfirmasi Password Baru</label>
+          <input type="password" id="confirmPass" placeholder="Ulangi password baru" minlength="8" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-modal-cancel" id="btnClosePassModal">Batal</button>
+          <button type="submit" class="btn-modal-save">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastMsg">Perubahan berhasil disimpan!</div>
+
+  <script>
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const whatsappInput = document.getElementById("whatsapp");
+    const navUserName = document.getElementById("navUserName");
+
+    const btnEditData = document.getElementById("btnEditData");
+    const btnEditText = document.getElementById("btnEditText");
+    const btnCancelEdit = document.getElementById("btnCancelEdit");
+    const toastMsg = document.getElementById("toastMsg");
+
+    let isEditing = false;
+    let backupData = {};
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2600);
+    }
+
+    // Mode Ubah / Simpan Data Profil
+    btnEditData.addEventListener("click", () => {
+      if (!isEditing) {
+        backupData = {
+          name: fullNameInput.value,
+          email: emailInput.value,
+          wa: whatsappInput.value
+        };
+
+        fullNameInput.removeAttribute("readonly");
+        emailInput.removeAttribute("readonly");
+        whatsappInput.removeAttribute("readonly");
+        fullNameInput.focus();
+
+        btnEditText.textContent = "Simpan Data";
+        btnCancelEdit.style.display = "inline-block";
+        isEditing = true;
+      } else {
+        if (!fullNameInput.value.trim() || !emailInput.value.trim() || !whatsappInput.value.trim()) {
+          alert("Semua kolom profil wajib diisi.");
+          return;
+        }
+
+        fullNameInput.setAttribute("readonly", true);
+        emailInput.setAttribute("readonly", true);
+        whatsappInput.setAttribute("readonly", true);
+
+        // Perbarui nama depan di badge pojok kanan atas
+        const firstName = fullNameInput.value.trim().split(" ")[0];
+        navUserName.textContent = firstName;
+
+        btnEditText.textContent = "Ubah Data";
+        btnCancelEdit.style.display = "none";
+        isEditing = false;
+        showToast("Data profil berhasil diperbarui!");
+      }
+    });
+
+    // Batal Edit Profil
+    btnCancelEdit.addEventListener("click", () => {
+      fullNameInput.value = backupData.name;
+      emailInput.value = backupData.email;
+      whatsappInput.value = backupData.wa;
+
+      fullNameInput.setAttribute("readonly", true);
+      emailInput.setAttribute("readonly", true);
+      whatsappInput.setAttribute("readonly", true);
+
+      btnEditText.textContent = "Ubah Data";
+      btnCancelEdit.style.display = "none";
+      isEditing = false;
+    });
+
+    // Modal Ubah Password
+    const passwordModal = document.getElementById("passwordModal");
+    const passwordForm = document.getElementById("passwordForm");
+
+    document.getElementById("btnOpenPassModal").addEventListener("click", () => {
+      passwordForm.reset();
+      passwordModal.classList.add("active");
+    });
+
+    document.getElementById("btnClosePassModal").addEventListener("click", () => {
+      passwordModal.classList.remove("active");
+    });
+
+    passwordForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newPass = document.getElementById("newPass").value;
+      const confirmPass = document.getElementById("confirmPass").value;
+
+      if (newPass !== confirmPass) {
+        alert("Konfirmasi password baru tidak cocok!");
+        return;
+      }
+
+      document.getElementById("passwordDisplay").value = "*".repeat(newPass.length);
+      passwordModal.classList.remove("active");
+      showToast("Password berhasil diubah!");
+    });
+
+    // Konfirmasi Logout
+    document.getElementById("btnLogout").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (confirm("Apakah Anda yakin ingin keluar dari akun?")) {
+        showToast("Berhasil logout.");
+      }
+    });
+  </script>
+</body>
+</html>
